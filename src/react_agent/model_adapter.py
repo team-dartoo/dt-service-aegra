@@ -13,13 +13,12 @@ import logging
 from importlib import import_module
 
 from langchain_core.language_models.chat_models import BaseChatModel
+from react_agent.context import Context
 
 # Provider classes are resolved at module load time so tests can patch this
 # adapter boundary directly and fail fast if optional provider packages drift.
 ChatOllama = import_module("langchain_ollama").ChatOllama
 ChatOpenAI = import_module("langchain_openai").ChatOpenAI
-
-from react_agent.context import Context
 
 logger = logging.getLogger(__name__)
 
